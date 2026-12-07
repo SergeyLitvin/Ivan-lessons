@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%231e1b4b'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='36' font-family='sans-serif' font-weight='bold' fill='%23fde047'>EN</text></svg>">
+  <title>Уроки англійської для Івана — Ivan's Lessons</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #eef4ff;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --primary: #4f46e5;
+      --primary-strong: #4338ca;
+      --accent: #f59e0b;
+      --emerald: #10b981;
+      --border: #cbd5e1;
+      --shadow-md: 0 12px 30px rgba(15, 23, 42, 0.10);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 10%, rgba(79, 70, 229, 0.12), transparent 36%),
+        radial-gradient(circle at 88% 14%, rgba(245, 158, 11, 0.14), transparent 34%),
+        var(--bg);
+      padding: max(1.25rem, env(safe-area-inset-top, 0px)) max(1rem, env(safe-area-inset-right, 0px)) max(2rem, env(safe-area-inset-bottom, 0px)) max(1rem, env(safe-area-inset-left, 0px));
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #1e1b4b, #312e81);
+      color: #ffffff;
+      border-radius: 24px;
+      padding: 1.5rem 1.6rem;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-family: 'Fredoka', 'Nunito', sans-serif;
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      color: #fde047;
+      text-wrap: balance;
+    }
+
+    .hero p {
+      margin: 0.35rem 0 0;
+      color: #e2e8f0;
+      font-weight: 700;
+      font-size: 0.98rem;
+      text-wrap: pretty;
+    }
+
+    .voice-status-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      background: #ecfdf5;
+      border: 2px solid #10b981;
+      color: #065f46;
+      border-radius: 16px;
+      padding: 0.85rem 1.1rem;
+      font-weight: 800;
+    }
+
+    .voice-status-banner.is-visible {
+      display: flex;
+    }
+
+    .lesson-card {
+      background: var(--surface);
+      border: 2px solid #dbe4f3;
+      border-radius: 24px;
+      padding: 1.4rem;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .card-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .pill {
+      background: #eef2ff;
+      color: #3730a3;
+      border: 1px solid #c7d2fe;
+      border-radius: 999px;
+      padding: 0.25rem 0.75rem;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .pill.accent {
+      background: #fef3c7;
+      color: #92400e;
+      border-color: #fde68a;
+    }
+
+    .lesson-title {
+      margin: 0;
+      font-family: 'Fredoka', 'Nunito', sans-serif;
+      font-size: clamp(1.25rem, 2.4vw, 1.6rem);
+      color: #1e1b4b;
+    }
+
+    .lesson-desc {
+      margin: 0;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.96rem;
+    }
+
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      min-block-size: 48px;
+      padding: 0.65rem 1.25rem;
+      border-radius: 14px;
+      font-weight: 900;
+      font-size: 0.96rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      border: 2px solid transparent;
+      transition: transform 0.12s ease, box-shadow 0.15s ease;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), #6366f1);
+      color: #ffffff;
+      border-color: var(--primary-strong);
+      box-shadow: 0 6px 18px rgba(79, 70, 229, 0.28);
+    }
+
+    .btn-secondary {
+      background: #f8fafc;
+      color: #1e293b;
+      border-color: var(--border);
+    }
+
+    .parent-box {
+      background: #ffffff;
+      border: 2px dashed #cbd5e1;
+      border-radius: 18px;
+      padding: 1.1rem 1.3rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .parent-box h2 {
+      margin: 0;
+      font-family: 'Fredoka', 'Nunito', sans-serif;
+      font-size: 1.05rem;
+      color: #1e1b4b;
+    }
+
+    .parent-box p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <div>
+        <h1>Уроки англійської для Івана</h1>
+        <p>Інтерактивна підготовка до шкільних тестів на iPad (Apple Pencil + озвучка)</p>
+      </div>
+      <div class="pill accent" style="font-size:0.9rem;">Shine On! Klasa I</div>
+    </header>
+
+    <div class="voice-status-banner" id="voiceBanner" role="status" aria-live="polite">
+      <span id="voiceBannerText">🎙️ Голос Google AI Studio активовано на цьому пристрої!</span>
+    </div>
+
+    <section class="lesson-card" aria-labelledby="u3-title">
+      <div class="card-top">
+        <div>
+          <h2 class="lesson-title" id="u3-title">Unit 3 Standard Test — Cool Toys!</h2>
+          <p class="lesson-desc">Повний інтерактивний тренажер за шкільним тестом і сценарієм вчителя: аудіювання (треки 7, 8, 9), читання, обведення слів по пунктиру та розфарбовування на iPad.</p>
+        </div>
+        <div class="badge-row">
+          <span class="pill">6 завдань • 24 бали</span>
+          <span class="pill accent">✍️ Apple Pencil + 🎙️ TTS</span>
+        </div>
+      </div>
+
+      <div class="actions-row">
+        <a class="btn btn-primary" href="./unit3-test-interactive.html">🚀 Відкрити інтерактивний тест Unit 3</a>
+        <a class="btn btn-secondary" href="./07%20SO%201%20U3%20Test%20Standard.pdf">📄 Оригінал тесту (PDF)</a>
+        <a class="btn btn-secondary" href="./Shine_On_1_Unit_3_Teacher_Page.pdf">👩‍🏫 Сторінка для вчителя (PDF)</a>
+      </div>
+    </section>
+
+    <aside class="parent-box">
+      <h2>Підказка для батьків (iPad Safari)</h2>
+      <p>Щоб увімкнути студійний голос <strong>Puck</strong> на iPad, натисніть у тесті кнопку <strong>«🎙️ Голос і API»</strong> і один раз вставте ключ Google AI Studio (він збережеться у пам'яті Safari на планшеті).</p>
+      <p>Для зручності натисніть у Safari <strong>«Поділитися» → «На екран Додому»</strong>, щоб відкривати тести як окремий додаток.</p>
+    </aside>
+  </main>
+
+  <script>
+    (function () {
+      const KEY_STORAGE = "little_tales_global_voice_profile_v1";
+      const banner = document.getElementById("voiceBanner");
+      const bannerText = document.getElementById("voiceBannerText");
+
+      try {
+        const rawHash = window.location.hash || "";
+        const m = rawHash.match(/key=([^&]+)/);
+        if (m) {
+          const importedKey = decodeURIComponent(m[1]).trim();
+          if (importedKey) {
+            const prev = JSON.parse(localStorage.getItem(KEY_STORAGE) || "{}");
+            localStorage.setItem(KEY_STORAGE, JSON.stringify({ ...prev, apiKey: importedKey }));
+            history.replaceState(null, "", window.location.pathname + window.location.search);
+            bannerText.textContent = "🔑 API-ключ збережено на цьому iPad! Студійний голос Google AI Studio активовано для всіх тестів.";
+            banner.classList.add("is-visible");
+            return;
+          }
+        }
+        const stored = JSON.parse(localStorage.getItem(KEY_STORAGE) || "{}");
+        if (stored.apiKey) {
+          banner.classList.add("is-visible");
+        }
+      } catch {}
+    })();
+  </script>
+</body>
+</html>
