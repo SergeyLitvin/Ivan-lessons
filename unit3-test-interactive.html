@@ -6,6 +6,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="./manifest.json">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%231e1b4b'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='38' font-family='sans-serif' font-weight='bold' fill='%23fde047'>3</text></svg>">
   <title>Shine On! 1 — Unit 3 Test: Cool Toys (Інтерактивний тренажер)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1530,7 +1531,10 @@
 
       <div class="field-group">
         <label for="voiceApiKeyInput">Google AI Studio API Key</label>
-        <input id="voiceApiKeyInput" type="password" autocomplete="off" placeholder="AIza... або AQ...">
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+          <input id="voiceApiKeyInput" type="password" autocomplete="off" placeholder="AIza... або AQ..." style="flex:1;min-width:200px;">
+          <button type="button" class="btn-clear-ex" id="pasteKeyBtn">📋 Вставити ключ</button>
+        </div>
       </div>
 
       <div class="field-group">
@@ -2097,6 +2101,7 @@
         }
       } catch (err) {
         console.warn("Gemini TTS fallback to browser speech:", err);
+        showToast(`⚠️ Помилка Google TTS (${err.message || "мережа"}) — грає голос браузера.`);
       }
 
       if (token === speechSeqToken) {
@@ -2941,6 +2946,21 @@
       saveVoiceSettings(readVoiceDialogFields());
       showToast("💾 Налаштування голосу та API збережено!");
       voiceDialog.close();
+    });
+
+    document.getElementById("pasteKeyBtn").addEventListener("click", async () => {
+      try {
+        const clip = (await navigator.clipboard.readText()).trim();
+        if (clip) {
+          document.getElementById("voiceApiKeyInput").value = clip;
+          showToast("📋 Ключ вставлено з буфера! Натисни «💾 Зберегти налаштування».");
+        } else {
+          showToast("Буфер обміну порожній.");
+        }
+      } catch {
+        document.getElementById("voiceApiKeyInput").focus();
+        showToast("Натисни довгим дотиком у поле ключа → «Вставити».");
+      }
     });
 
     document.getElementById("testVoiceBtn").addEventListener("click", () => {

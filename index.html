@@ -6,6 +6,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="./manifest.json">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%231e1b4b'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='36' font-family='sans-serif' font-weight='bold' fill='%23fde047'>EN</text></svg>">
   <title>Уроки англійської для Івана — Список уроків</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -41,6 +42,11 @@
         var(--bg);
       padding: max(1.25rem, env(safe-area-inset-top, 0px)) max(1rem, env(safe-area-inset-right, 0px)) max(2.25rem, env(safe-area-inset-bottom, 0px)) max(1rem, env(safe-area-inset-left, 0px));
       line-height: 1.5;
+    }
+
+    button, input {
+      font: inherit;
+      color: inherit;
     }
 
     .container {
@@ -94,17 +100,93 @@
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 0.6rem;
+      gap: 0.75rem;
       background: #ecfdf5;
       border: 2px solid #10b981;
       color: #065f46;
-      border-radius: 16px;
+      border-radius: 18px;
       padding: 0.85rem 1.15rem;
       font-weight: 800;
     }
 
     .voice-status-banner.is-visible {
       display: flex;
+    }
+
+    .voice-setup-card {
+      display: none;
+      flex-direction: column;
+      gap: 0.75rem;
+      background: #fffbeb;
+      border: 2px solid #f59e0b;
+      color: #78350f;
+      border-radius: 18px;
+      padding: 1rem 1.2rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .voice-setup-card.is-visible {
+      display: flex;
+    }
+
+    .voice-setup-card h2 {
+      margin: 0;
+      font-family: 'Fredoka', 'Nunito', sans-serif;
+      font-size: 1.08rem;
+      color: #92400e;
+    }
+
+    .voice-setup-card p {
+      margin: 0;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .key-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      align-items: center;
+    }
+
+    .key-form input {
+      flex: 1;
+      min-width: 220px;
+      min-block-size: 46px;
+      padding: 0.5rem 0.8rem;
+      border-radius: 12px;
+      border: 2px solid #fbbf24;
+      background: #ffffff;
+      color: #0f172a;
+      font-weight: 700;
+    }
+
+    .btn-small {
+      min-block-size: 44px;
+      padding: 0.45rem 0.95rem;
+      border-radius: 12px;
+      border: 2px solid transparent;
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      touch-action: manipulation;
+    }
+
+    .btn-save-key {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary-strong);
+      min-block-size: 46px;
+    }
+
+    .btn-outline-green {
+      background: #ffffff;
+      color: #065f46;
+      border-color: #10b981;
     }
 
     .section-head {
@@ -307,8 +389,21 @@
     </header>
 
     <div class="voice-status-banner" id="voiceBanner" role="status" aria-live="polite">
-      <span id="voiceBannerText">🎙️ Голос Google AI Studio вже активовано на цьому пристрої!</span>
+      <span id="voiceBannerText">🎙️ Голос Google AI Studio (Puck) активовано на цьому пристрої!</span>
+      <div style="display:flex;flex-wrap:wrap;gap:0.45rem;">
+        <button type="button" class="btn-small btn-outline-green" id="copyKeyBtn">📋 Копіювати ключ</button>
+        <button type="button" class="btn-small btn-outline-green" id="editKeyBtn">✏️ Змінити</button>
+      </div>
     </div>
+
+    <section class="voice-setup-card" id="voiceSetupCard" aria-labelledby="voiceSetupTitle">
+      <h2 id="voiceSetupTitle">🔑 Активуйте студійний голос Puck для цього ярлика</h2>
+      <p>На iPad ярлик «На екран Додому» має окрему пам'ять від Safari. Вставте API-ключ сюди один раз — і всі уроки з цього ярлика говоритимуть голосом Google AI Studio.</p>
+      <form class="key-form" id="quickKeyForm">
+        <input id="quickApiKeyInput" type="password" autocomplete="off" placeholder="Вставте ключ Google AI Studio (AQ... або AIza...)">
+        <button type="submit" class="btn-small btn-save-key">💾 Активувати голос</button>
+      </form>
+    </section>
 
     <section aria-labelledby="lessons-heading">
       <div class="section-head">
@@ -340,7 +435,7 @@
             </div>
             <div class="skill-box">
               <h3>✏️ Читання і письмо</h3>
-              <p>Тренує читання назв іграшок, з'єднання слів із малюнками, обведення слів по пунктиру та розфарбовування за інструкцією на екрані iPad.</p>
+              <p>Тренує читання назв іграшок, з'єднання слів із малюнками, обведення слів по пунктиру та розфарбовування на iPad (Apple Pencil або курсор).</p>
             </div>
           </div>
 
@@ -354,8 +449,7 @@
 
     <aside class="parent-box">
       <h2>Підказка для батьків (iPad Safari)</h2>
-      <p>Щоб увімкнути студійний голос <strong>Puck</strong> на iPad, відкрийте сторінку один раз за спеціальним посиланням із ключем або вставте ключ у вікні <strong>«🎙️ Голос і API»</strong> всередині уроку.</p>
-      <p>Для зручного запуску натисніть у Safari <strong>«Поділитися» → «На екран Додому»</strong>, щоб іконка уроків була на робочому столі iPad.</p>
+      <p>Якщо ви відкрили посилання з <code>#key=...</code> у Safari, спершу натисніть тут <strong>«📋 Копіювати ключ»</strong>, потім додайте сторінку <strong>«На екран Додому»</strong>, відкрийте ярлик і вставте ключ один раз у жовте поле зверху.</p>
     </aside>
   </main>
 
@@ -364,6 +458,42 @@
       const KEY_STORAGE = "little_tales_global_voice_profile_v1";
       const banner = document.getElementById("voiceBanner");
       const bannerText = document.getElementById("voiceBannerText");
+      const setupCard = document.getElementById("voiceSetupCard");
+      const keyInput = document.getElementById("quickApiKeyInput");
+      const copyBtn = document.getElementById("copyKeyBtn");
+      const editBtn = document.getElementById("editKeyBtn");
+      const form = document.getElementById("quickKeyForm");
+
+      function readStoredKey() {
+        try {
+          const s = JSON.parse(localStorage.getItem(KEY_STORAGE) || "{}");
+          return (s.apiKey || "").trim();
+        } catch {
+          return "";
+        }
+      }
+
+      function writeStoredKey(apiKey) {
+        try {
+          const prev = JSON.parse(localStorage.getItem(KEY_STORAGE) || "{}");
+          localStorage.setItem(KEY_STORAGE, JSON.stringify({ ...prev, apiKey }));
+          return true;
+        } catch {
+          return false;
+        }
+      }
+
+      function renderVoiceState(customMsg) {
+        const key = readStoredKey();
+        if (key) {
+          if (customMsg) bannerText.textContent = customMsg;
+          banner.classList.add("is-visible");
+          setupCard.classList.remove("is-visible");
+        } else {
+          banner.classList.remove("is-visible");
+          setupCard.classList.add("is-visible");
+        }
+      }
 
       try {
         const rawHash = window.location.hash || "";
@@ -371,19 +501,43 @@
         if (m) {
           const importedKey = decodeURIComponent(m[1]).trim();
           if (importedKey) {
-            const prev = JSON.parse(localStorage.getItem(KEY_STORAGE) || "{}");
-            localStorage.setItem(KEY_STORAGE, JSON.stringify({ ...prev, apiKey: importedKey }));
+            writeStoredKey(importedKey);
             history.replaceState(null, "", window.location.pathname + window.location.search);
-            bannerText.textContent = "🔑 API-ключ збережено на цьому iPad! Студійний голос Google AI Studio активовано для всіх уроків.";
-            banner.classList.add("is-visible");
+            renderVoiceState("🔑 API-ключ збережено! Студійний голос Google AI Studio активовано.");
             return;
           }
         }
-        const stored = JSON.parse(localStorage.getItem(KEY_STORAGE) || "{}");
-        if (stored.apiKey) {
-          banner.classList.add("is-visible");
-        }
       } catch {}
+
+      renderVoiceState();
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const val = keyInput.value.trim();
+        if (!val) return;
+        writeStoredKey(val);
+        keyInput.value = "";
+        renderVoiceState("🔑 API-ключ збережено для цього ярлика! Голос Google AI Studio активовано.");
+      });
+
+      copyBtn.addEventListener("click", async () => {
+        const key = readStoredKey();
+        if (!key) return;
+        try {
+          await navigator.clipboard.writeText(key);
+          const old = copyBtn.textContent;
+          copyBtn.textContent = "✅ Скопійовано!";
+          setTimeout(() => { copyBtn.textContent = old; }, 2000);
+        } catch {
+          prompt("Скопіюйте ключ вручну:", key);
+        }
+      });
+
+      editBtn.addEventListener("click", () => {
+        keyInput.value = readStoredKey();
+        setupCard.classList.add("is-visible");
+        keyInput.focus();
+      });
     })();
   </script>
 </body>
